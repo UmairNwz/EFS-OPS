@@ -226,7 +226,7 @@ input,select{font-family:inherit}
     <a href="page2.html" style="padding:5px 14px;border-radius:6px;font-size:12px;font-weight:600;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;white-space:nowrap">Service Breakdown &#8594;</a>
     <button id="updateBtn" onclick="triggerUpdate()" style="padding:5px 14px;border-radius:6px;font-size:12px;font-weight:600;background:rgba(255,255,255,.12);color:#fff;border:none;cursor:pointer;white-space:nowrap">&#8635; Update</button>
     <div class="live-dot"></div>
-    <span class="topbar-meta">Data through Dec 17 · updated hourly</span>
+    <span class="topbar-meta">Data through Dec 18 · updated hourly</span>
   </div>
 </div>
 
@@ -510,7 +510,8 @@ const ALL = [
   {d:"2026-12-14",t:3147,dr:711,dt:553,g:1573468},
   {d:"2026-12-15",t:3249,dr:709,dt:550,g:1506638},
   {d:"2026-12-16",t:3047,dr:756,dt:568,g:1427241},
-  {d:"2026-12-17",t:3295,dr:750,dt:556,g:1539566}
+  {d:"2026-12-17",t:3296,dr:750,dt:556,g:1539919},
+  {d:"2026-12-18",t:3120,dr:680,dt:519,g:1550286}
 ];
 const IDX = {}; ALL.forEach(r=>IDX[r.d]=r);
 
@@ -518,7 +519,7 @@ const COHORT = [
   {m:"2026-09",d:4353,r:null,n:4353,nr:1653,t:143136,days:30,avg:4771.2,cp:65.8},
   {m:"2026-10",d:3464,r:2209,n:1255,nr:790,t:110689,days:30,avg:3689.6,cp:66.1},
   {m:"2026-11",d:2926,r:1945,n:981,nr:519,t:96470,days:30,avg:3215.7,cp:63.8},
-  {m:"2026-12",d:2097,r:1401,n:696,nr:361,t:51996,days:17,avg:3058.6,cp:63.6}
+  {m:"2026-12",d:2149,r:1411,n:738,nr:391,t:55117,days:18,avg:3062.1,cp:63.5}
 ];
 
 
@@ -556,7 +557,7 @@ function dowName(s){
 /* ━━ STATE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 let mode   = 'week';
 let anchor = getMonday('2026-12-14'); // Mon of latest week with data
-let cStart = '2026-09-01', cEnd = '2026-12-17';
+let cStart = '2026-09-01', cEnd = '2026-12-18';
 
 /* ━━ PERIOD SELECTION ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 function getPeriod(){
@@ -618,7 +619,7 @@ function setMode(m){
   mode=m;
   if(m==='week')  anchor=getMonday('2026-11-16');
   if(m==='month') anchor='2026-11-01';
-  if(m==='day')   anchor='2026-12-17';
+  if(m==='day')   anchor='2026-12-18';
   if(m==='3m')    {};
   document.querySelectorAll('.mode-btn').forEach((b,i)=>{
     b.classList.toggle('active', ['day','week','month','3m','custom'][i]===m);
